@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResumePro - Ultimate AI Resume Builder | 2026</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- PDF Generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <!-- Print Styles -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/print-js/1.6.0/print.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/print-js/1.6.0/print.min.js"></script>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loader" class="loader">
+        <div class="loader-content">
+            <div class="loader-icon">
+                <i class="fas fa-file-alt"></i>
+            </div>
+            <h2>ResumePro Loading...</h2>
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <!-- Top Navigation -->
+        <nav class="top-nav">
+            <div class="nav-brand">
+                <i class="fas fa-rocket"></i>
+                <span>ResumePro</span>
+            </div>
+            <div class="nav-actions">
+                <button id="toggleTheme" class="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button id="templateBtn" class="template-btn">
+                    <i class="fas fa-palette"></i> Template
+                </button>
+                <select id="languageSelect">
+                    <option value="en">English</option>
+                    <option value="hi">हिंदी</option>
+                </select>
+            </div>
+        </nav>
+
+        <!-- Main Dashboard -->
+        <div class="dashboard">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h3><i class="fas fa-cog"></i> Builder Tools</h3>
+                </div>
+                <div class="sidebar-nav">
+                    <button class="nav-item active" data-section="personal">
+                        <i class="fas fa-user"></i>
+                        <span>Personal Info</span>
+                    </button>
+                    <button class="nav-item" data-section="experience">
+                        <i class="fas fa-briefcase"></i>
+                        <span>Experience</span>
+                    </button>
+                    <button class="nav-item" data-section="education">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>Education</span>
+                    </button>
+                    <button class="nav-item" data-section="skills">
+                        <i class="fas fa-star"></i>
+                        <span>Skills</span>
+                    </button>
+                    <button class="nav-item" data-section="projects">
+                        <i class="fas fa-code"></i>
+                        <span>Projects</span>
+                    </button>
+                    <button class="nav-item" data-section="certifications">
+                        <i class="fas fa-certificate"></i>
+                        <span>Certifications</span>
+                    </button>
+                    <button class="nav-item" data-section="languages">
+                        <i class="fas fa-globe"></i>
+                        <span>Languages</span>
+                    </button>
+                    <button class="nav-item" data-section="achievements">
+                        <i class="fas fa-trophy"></i>
+                        <span>Achievements</span>
+                    </button>
+                </div>
+                <div class="sidebar-footer">
+                    <button class="save-template" onclick="saveTemplate()">
+                        <i class="fas fa-save"></i> Save Template
+                    </button>
+                    <button class="load-template" onclick="loadTemplate()">
+                        <i class="fas fa-folder-open"></i> Load Template
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Form Sections -->
+                <div id="personalSection" class="form-section active">
+                    <div class="section-header">
+                        <h2><i class="fas fa-user-circle"></i> Personal Information</h2>
+                        <div class="section-stats">
+                            <span class="stat-item">100% Complete</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label for="fullName"><i class="fas fa-user"></i> Full Name *</label>
+                            <input type="text" id="fullName" placeholder="Enter your full name" required>
+                            <small class="validation-text">Name is required</small>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email"><i class="fas fa-envelope"></i> Email *</label>
+                                <input type="email" id="email" placeholder="your.email@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone"><i class="fas fa-phone"></i> Phone</label>
+                                <input type="tel" id="phone" placeholder="+91 9876543210">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="jobTitle"><i class="fas fa-briefcase"></i> Job Title *</label>
+                                <input type="text" id="jobTitle" placeholder="Full Stack Developer" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="location"><i class="fas fa-map-marker-alt"></i> Location</label>
+                                <input type="text" id="location" placeholder="Siliguri, West Bengal, India">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="linkedin"><i class="fab fa-linkedin"></i> LinkedIn</label>
+                                <input type="url" id="linkedin" placeholder="https://linkedin.com/in/yourprofile">
+                            </div>
+                            <div class="form-group">
+                                <label for="github"><i class="fab fa-github"></i> GitHub</label>
+                                <input type="url" id="github" placeholder="https://github.com/yourusername">
+                            </div>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="profileSummary"><i class="fas fa-align-left"></i> Profile Summary</label>
+                            <textarea id="profileSummary" rows="4" placeholder="Write a compelling summary about your professional journey..."></textarea>
+                        </div>
+
+                        <!-- Profile Photo -->
+                        <div class="form-group full-width">
+                            <label>Profile Photo</label>
+                            <div class="photo-upload">
+                                <input type="file" id="profilePhoto" accept="image/*" onchange="handlePhotoUpload(event)">
+                                <div class="photo-preview" id="photoPreview">
+                                    <i class="fas fa-camera"></i>
+                                    <span>Upload professional photo</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience Section -->
+                <div id="experienceSection" class="form-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-briefcase"></i> Professional Experience</h2>
+                        <button class="add-entry-btn" onclick="addExperienceEntry()">
+                            <i class="fas fa-plus"></i> Add Experience
+                        </button>
+                    </div>
+                    <div id="experienceEntries"></div>
+                </div>
+
+                <!-- Education Section -->
+                <div id="educationSection" class="form-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-graduation-cap"></i> Education</h2>
+                        <button class="add-entry-btn" onclick="addEducationEntry()">
+                            <i class="fas fa-plus"></i> Add Education
+                        </button>
+                    </div>
+                    <div id="educationEntries"></div>
+                </div>
+
+                <!-- Skills Section -->
+                <div id="skillsSection" class="form-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-star"></i> Technical Skills</h2>
+                    </div>
+                    <div class="skills-management">
+                        <div class="skill-input-group">
+                            <input type="text" id="newSkill" placeholder="Add skill (e.g., JavaScript, React, Node.js)">
+                            <select id="skillLevel">
+                                <option value="beginner">Beginner</option>
+                                <option value="intermediate" selected>Intermediate</option>
+                                <option value="advanced">Advanced</option>
+                                <option value="expert">Expert</option>
+                            </select>
+                            <button onclick="addSkill()" class="skill-add-btn"><i class="fas fa-plus"></i></button>
+                        </div>
+                        <div id="skillsList" class="skills-list"></div>
+                    </div>
+                </div>
+
+                <!-- Projects Section -->
+                <div id="projectsSection" class="form-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-project-diagram"></i> Projects</h2>
+                        <button class="add-entry-btn" onclick="addProjectEntry()">
+                            <i class="fas fa-plus"></i> Add Project
+                        </button>
+                    </div>
+                    <div id="projectsEntries"></div>
+                </div>
+
+                <!-- Certifications Section -->
+                <div id="certificationsSection" class="form-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-certificate"></i> Certifications</h2>
+                        <button class="add-entry-btn" onclick="addCertificationEntry()">
+                            <i class="fas fa-plus"></i> Add Certification
+                        </button>
+                    </div>
+                    <div id="certificationsEntries"></div>
+                </div>
+
+                <!-- Languages Section -->
+                <div id="languagesSection" class="form-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-globe"></i> Languages</h2>
+                    </div>
+                    <div class="languages-management">
+                        <div class="language-input-group">
+                            <input type="text" id="newLanguage" placeholder="Language name">
+                            <select id="languageLevel">
+                                <option value="basic">Basic</option>
+                                <option value="conversational">Conversational</option>
+                                <option value="fluent">Fluent</option>
+                                <option value="native">Native</option>
+                            </select>
+                            <button onclick="addLanguage()" class="language-add-btn"><i class="fas fa-plus"></i></button>
+                        </div>
+                        <div id="languagesList" class="languages-list"></div>
+                    </div>
+                </div>
+
+                <!-- Achievements Section -->
+                <div id="achievementsSection" class="form-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-trophy"></i> Achievements</h2>
+                        <button class="add-entry-btn" onclick="addAchievementEntry()">
+                            <i class="fas fa-plus"></i> Add Achievement
+                        </button>
+                    </div>
+                    <div id="achievementsEntries"></div>
+                </div>
+            </main>
+
+            <!-- Preview Panel -->
+            <div class="preview-panel">
+                <div class="preview-header">
+                    <h3><i class="fas fa-eye"></i> Live Preview</h3>
+                    <div class="preview-controls">
+                        <button class="template-selector" onclick="changeTemplate('modern')">
+                            <i class="fas fa-file-alt"></i> Modern
+                        </button>
+                        <button class="template-selector" onclick="changeTemplate('classic')">
+                            <i class="fas fa-file-alt"></i> Classic
+                        </button>
+                        <button class="template-selector" onclick="changeTemplate('creative')">
+                            <i class="fas fa-file-alt"></i> Creative
+                        </button>
+                    </div>
+                </div>
+                <div id="resumePreview" class="resume-content"></div>
+                <div class="preview-actions">
+                    <button onclick="generateResumePreview()" class="preview-btn">
+                        <i class="fas fa-sync-alt"></i> Update Preview
+                    </button>
+                    <button onclick="downloadPDF()" class="download-pdf-btn">
+                        <i class="fas fa-download"></i> Download PDF
+                    </button>
+                    <button onclick="printResume()" class="print-btn">
+                        <i class="fas fa-print"></i> Print
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Template Modal -->
+    <div id="templateModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3>Select Resume Template</h3>
+            <div class="template-grid">
+                <div class="template-option" data-template="modern">
+                    <div class="template-preview modern-preview"></div>
+                    <h4>Modern</h4>
+                </div>
+                <div class="template-option" data-template="classic">
+                    <div class="template-preview classic-preview"></div>
+                    <h4>Classic</h4>
+                </div>
+                <div class="template-option" data-template="creative">
+                    <div class="template-preview creative-preview"></div>
+                    <h4>Creative</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
